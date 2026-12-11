@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#04060d" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="robots" content="noindex">
+<meta name="description" content="Pendaftaran FORMULA SMAN 1 Mojosari belum dibuka. Pantau jadwal resmi di sini.">
+<title>Segera Dibuka — FORMULA SMAN 1 Mojosari</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231d5cff'/%3E%3Cpath d='M20 46V18h24v6H27v5h14v6H27v11z' fill='white'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<script>
+(function(){try{var t=localStorage.getItem('formula_theme');if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t}catch(e){document.documentElement.dataset.theme='light'}})();
+/* ============================================================
+   REDIRECT GUARD — jalankan sebelum render
+   Ubah nilai di bawah sesuai kebutuhan.
+   Mode: 'closed' (belum dibuka) | 'maintenance' | 'open'
+   ============================================================ */
+(function(){
+  var MODE = 'closed';
+  var OPEN_AT = '2027-06-01T08:00:00+07:00';
+  var CLOSE_AT = '2027-06-30T23:59:59+07:00';
+  var DASHBOARD = 'index.html';   // halaman pendaftaran asli
+  var HERE = 'maintenance.html';
+
+  // simpan status global agar skrip bawah bisa membaca
+  window.__FORMULA_STATUS__ = { MODE: MODE, OPEN_AT: OPEN_AT, CLOSE_AT: CLOSE_AT, DASHBOARD: DASHBOARD };
+
+  // jika maintenance.html dibuka padahal mode sudah 'open', lempar ke dashboard
+  var now = Date.now();
+  var open = new Date(OPEN_AT).getTime();
+  var close = new Date(CLOSE_AT).getTime();
+  if (MODE === 'open' && now >= open && now < close) {
+    // hanya redirect jika bukan sedang dipanggil guard dari halaman lain
+    if (location.pathname.indexOf('maintenance') !== -1) {
+      location.replace(DASHBOARD);
+    }
+  }
+})();
+</script>
+<style>
+:root{
+  --bg:#fff;--bg2:#f2f6ff;--tx:#0a1330;--mut:#51607f;--line:#d9e3f7;--card:#fff;--card2:#f7f9ff;
+  --pri:#1d5cff;--pri2:#00a8ff;--on:#fff;--soft:#e8efff;--glow:rgba(29,92,255,.30);
+  --red:#d92d20;--redsoft:#fff1f0;--ok:#079455;--oksoft:#e6f7ef;--warn:#b45309;--warnsoft:#fef3e2;
+  --grid:rgba(29,92,255,.07);
+  --sh:0 18px 40px -22px rgba(16,40,110,.35);
+  --hf:'Space Grotesk','Inter',system-ui,sans-serif;--bf:'Inter',system-ui,sans-serif;--mf:'JetBrains Mono',ui-monospace,monospace;
+  --nav:rgba(255,255,255,.78)
+}
+[data-theme=dark]{
+  --bg:#04060d;--bg2:#070c1a;--tx:#f5f8ff;--mut:#a3b4d9;--line:#1f3166;--card:#0a1226;--card2:#0d1731;
+  --pri:#3d82ff;--pri2:#2ee0ff;--on:#fff;--soft:#10234f;--glow:rgba(61,130,255,.55);
+  --red:#ff6b61;--redsoft:#2a1114;--ok:#3ddc97;--oksoft:#0b2a1e;--warn:#f5b14c;--warnsoft:#2a1d08;
+  --grid:rgba(80,140,255,.10);
+  --sh:0 0 0 1px rgba(61,130,255,.18),0 24px 50px -24px rgba(0,0,0,.9);--nav:rgba(4,6,13,.78)
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%}
+body{font-family:var(--bf);background:var(--bg);color:var(--tx);line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden;transition:background .3s,color .3s}
+h1,h2,h3,h4{font-family:var(--hf);letter-spacing:-.025em;line-height:1.1;font-weight:700}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+svg.i{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+:focus-visible{outline:2px solid var(--pri2);outline-offset:3px;border-radius:8px}
+::selection{background:var(--pri);color:#fff}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+.sec{padding:96px 0;position:relative}
+.alt{background:var(--bg2)}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font:600 11px var(--mf);letter-spacing:.16em;text-transform:uppercase;color:var(--pri);padding:7px 13px;border:1px solid var(--line);border-radius:99px;background:var(--card)}
+[data-theme=dark] .eyebrow{color:var(--pri2);border-color:#254089}
+.sh{text-align:center;max-width:680px;margin:0 auto 56px;display:grid;gap:16px;justify-items:center}
+.sh h2{font-size:clamp(28px,4.6vw,44px)}
+.sh p{color:var(--mut);font-size:16px}
+.grad{background:linear-gradient(100deg,var(--pri),var(--pri2));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
+
+.nav{position:sticky;top:0;z-index:80;background:var(--nav);backdrop-filter:blur(18px) saturate(170%);-webkit-backdrop-filter:blur(18px) saturate(170%);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:68px;gap:12px}
+.brand{display:flex;align-items:center;gap:11px;font:700 19px var(--hf)}
+.mark{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,var(--pri),var(--pri2));color:#fff;box-shadow:0 8px 22px -6px var(--glow);position:relative;overflow:hidden}
+.mark::after{content:'';position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.55) 50%,transparent 65%);transform:translateX(-120%);animation:sweep 3.6s infinite}
+@keyframes sweep{60%,100%{transform:translateX(120%)}}
+.brand small{display:block;font:500 9.5px var(--mf);letter-spacing:.18em;color:var(--mut);text-transform:uppercase;margin-top:2px}
+.links{display:none;gap:6px}
+.links a{padding:8px 14px;border-radius:99px;font-size:14px;font-weight:500;color:var(--mut);transition:.2s}
+.links a:hover{color:var(--pri);background:var(--soft)}
+.acts{display:flex;align-items:center;gap:8px}
+.ibtn{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;border:1px solid var(--line);background:var(--card);transition:.2s}
+.ibtn:hover{border-color:var(--pri);color:var(--pri);transform:translateY(-2px)}
+.ibtn .sun{display:none}[data-theme=dark] .ibtn .sun{display:block}[data-theme=dark] .ibtn .moon{display:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:14px 26px;min-height:50px;border-radius:99px;font:600 15px var(--bf);position:relative;overflow:hidden;transition:transform .2s,box-shadow .25s,background .2s;white-space:nowrap}
+.btn.p{color:#fff;background:linear-gradient(120deg,var(--pri),var(--pri2));box-shadow:0 12px 30px -10px var(--glow)}
+.btn.p:hover{transform:translateY(-3px);box-shadow:0 18px 40px -10px var(--glow)}
+.btn.g{border:1.5px solid var(--line);background:var(--card);color:var(--tx)}
+.btn.g:hover{border-color:var(--pri);color:var(--pri);transform:translateY(-3px)}
+[data-theme=dark] .btn.g{border-color:#2c4590}
+.btn:active{transform:scale(.97)}
+.btn:disabled{opacity:.55;cursor:not-allowed;transform:none;filter:grayscale(.15)}
+.btn.sm{padding:10px 18px;min-height:44px;font-size:14px}
+.btn .sp{width:17px;height:17px;border:2.5px solid rgba(255,255,255,.35);border-top-color:#fff;border-radius:50%;animation:spin .7s linear infinite;display:none}
+.btn.load .sp{display:block}
+@keyframes spin{to{transform:rotate(360deg)}}
+.rip{position:absolute;border-radius:50%;background:rgba(255,255,255,.4);width:12px;height:12px;transform:scale(0);animation:rip .6s ease-out forwards;pointer-events:none}
+@keyframes rip{to{transform:scale(22);opacity:0}}
+@media(min-width:960px){.links{display:flex}}
+@media(max-width:520px){.hide-s{display:none}}
+
+/* HERO — struktur sama persis, konten diganti */
+.hero{position:relative;overflow:hidden;isolation:isolate;padding:70px 0 100px;background:radial-gradient(900px 500px at 80% -10%,var(--soft),transparent 60%),var(--bg)}
+.hero::before{content:'';position:absolute;inset:0;z-index:-2;background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:48px 48px;mask-image:radial-gradient(ellipse 80% 70% at 50% 30%,#000 30%,transparent 80%);-webkit-mask-image:radial-gradient(ellipse 80% 70% at 50% 30%,#000 30%,transparent 80%)}
+#net{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.orb{position:absolute;border-radius:50%;filter:blur(70px);z-index:-2;animation:orb 16s ease-in-out infinite}
+.orb.a{width:380px;height:380px;background:var(--pri);opacity:.22;top:-120px;left:-100px}
+.orb.b{width:340px;height:340px;background:var(--pri2);opacity:.2;bottom:-120px;right:5%;animation-delay:-7s}
+[data-theme=dark] .orb{opacity:.38}
+@keyframes orb{50%{transform:translate(40px,30px) scale(1.12)}}
+.hg{display:grid;gap:56px;align-items:center}
+@media(min-width:960px){.hg{grid-template-columns:1.05fr .95fr}}
+.badge{display:inline-flex;align-items:center;gap:10px;padding:8px 16px 8px 10px;border-radius:99px;border:1px solid var(--line);background:var(--card);font-size:13px;font-weight:600;margin-bottom:24px;box-shadow:var(--sh)}
+.badge i{width:9px;height:9px;border-radius:50%;background:var(--warn);box-shadow:0 0 0 5px color-mix(in srgb,var(--warn) 25%,transparent);animation:pl 2s infinite}
+@keyframes pl{50%{transform:scale(.7);opacity:.6}}
+.hero h1{font-size:clamp(38px,7vw,74px);margin-bottom:22px}
+.hero .lead{font-size:clamp(16px,1.8vw,19px);color:var(--mut);max-width:540px;margin-bottom:34px;min-height:84px}
+.hcta{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:44px}
+.hstats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;max-width:520px}
+.hs{padding:16px;border-radius:16px;border:1px solid var(--line);background:var(--card);box-shadow:var(--sh)}
+.hs b{display:block;font:700 clamp(24px,3.4vw,32px) var(--hf);line-height:1}
+.hs span{font-size:11px;color:var(--mut);text-transform:uppercase;letter-spacing:.08em;font-weight:600}
+.vis{position:relative;max-width:560px;margin:0 auto;width:100%;perspective:1200px}
+.win{border-radius:20px;border:1px solid var(--line);background:var(--card);box-shadow:var(--sh),0 40px 80px -30px var(--glow);overflow:hidden;transform:rotateY(-6deg) rotateX(3deg);transition:transform .5s;animation:fl 7s ease-in-out infinite}
+.vis:hover .win{transform:rotateY(0) rotateX(0)}
+@keyframes fl{50%{translate:0 -12px}}
+.wbar{display:flex;align-items:center;gap:7px;padding:12px 16px;border-bottom:1px solid var(--line);background:var(--card2)}
+.wbar i{width:11px;height:11px;border-radius:50%;background:var(--line)}.wbar i:nth-child(1){background:#ff5f57}.wbar i:nth-child(2){background:#febc2e}.wbar i:nth-child(3){background:#28c840}
+.wbar span{margin-left:8px;font:500 11px var(--mf);color:var(--mut)}
+.code{padding:18px;font:500 12.5px/1.9 var(--mf);overflow:hidden;color:var(--mut)}
+.code .k{color:#8b5cf6}.code .f{color:var(--pri)}.code .s{color:var(--ok)}.code .n{color:#f59e0b}
+[data-theme=dark] .code .k{color:#c4a1ff}[data-theme=dark] .code .f{color:#6fb0ff}
+.dash{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 18px 18px}
+.mini{height:64px;border-radius:12px;background:var(--soft);position:relative;overflow:hidden;border:1px solid var(--line)}
+.mini svg{position:absolute;inset:0;width:100%;height:100%}
+.chip{position:absolute;display:flex;align-items:center;gap:9px;padding:10px 14px;border-radius:14px;border:1px solid var(--line);background:var(--card);font-size:12.5px;font-weight:600;box-shadow:var(--sh);z-index:3}
+.chip .ci{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:linear-gradient(135deg,var(--pri),var(--pri2));color:#fff}
+.chip .ci svg{width:16px;height:16px}
+.c1{top:-18px;right:-6px;animation:fl 6s ease-in-out infinite}.c2{bottom:30px;left:-22px;animation:fl 8s ease-in-out -2s infinite}.c3{bottom:-18px;right:14%;animation:fl 7s ease-in-out -4s infinite}
+@media(max-width:600px){.c2{left:-4px}.win{transform:none}}
+
+/* countdown didalam hero stats */
+.cd-inline{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;max-width:520px}
+@media(max-width:480px){.cd-inline{gap:6px}}
+.cd-cell{padding:14px 8px;border-radius:14px;border:1px solid var(--line);background:var(--card);box-shadow:var(--sh);text-align:center;transition:.2s;position:relative;overflow:hidden}
+.cd-cell:hover{transform:translateY(-2px);border-color:var(--pri)}
+.cd-cell::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--pri),var(--pri2));opacity:.9}
+.cd-cell .v{font:700 clamp(20px,3vw,28px) var(--hf);line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.cd-cell .l{font-size:10px;color:var(--mut);text-transform:uppercase;letter-spacing:.1em;font-weight:600;margin-top:6px}
+
+.mq{overflow:hidden;border-block:1px solid var(--line);background:var(--card);padding:16px 0}
+.mt{display:flex;gap:52px;width:max-content;animation:mq 40s linear infinite;font:600 12px var(--mf);letter-spacing:.2em;text-transform:uppercase;color:var(--mut)}
+.mt span{display:flex;align-items:center;gap:12px}.mt svg{width:15px;height:15px;color:var(--pri)}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+.g4{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.fc{padding:30px 26px;border-radius:22px;border:1px solid var(--line);background:var(--card);position:relative;overflow:hidden;transition:transform .3s,border-color .3s,box-shadow .3s;box-shadow:var(--sh)}
+.fc::before{content:'';position:absolute;inset:0;background:radial-gradient(400px 160px at var(--mx,50%) -20%,var(--soft),transparent 70%);opacity:0;transition:.3s}
+.fc:hover{transform:translateY(-6px);border-color:var(--pri)}.fc:hover::before{opacity:1}
+.fi{width:52px;height:52px;border-radius:15px;display:grid;place-items:center;margin-bottom:20px;background:var(--soft);color:var(--pri);position:relative;transition:.3s}
+[data-theme=dark] .fi{color:var(--pri2);box-shadow:inset 0 0 0 1px #254089}
+.fc:hover .fi{background:linear-gradient(135deg,var(--pri),var(--pri2));color:#fff;transform:rotate(-6deg) scale(1.06)}
+.fi svg{width:26px;height:26px}
+.fc h3{font-size:19px;margin-bottom:10px;position:relative}.fc p{color:var(--mut);font-size:14.5px;position:relative}
+
+.dg{display:grid;gap:22px}
+@media(min-width:800px){.dg{grid-template-columns:1fr 1fr}}
+.dv{border-radius:28px;border:1px solid var(--line);background:var(--card);overflow:hidden;transition:.3s;box-shadow:var(--sh);opacity:.85;filter:saturate(.8)}
+.dv:hover{border-color:var(--pri);transform:translateY(-6px);opacity:1;filter:none}
+.dart{height:190px;position:relative;background:linear-gradient(135deg,var(--soft),var(--bg2));border-bottom:1px solid var(--line);overflow:hidden}
+.dart svg.art{position:absolute;inset:0;width:100%;height:100%}
+.dbody{padding:28px}
+.dno{font:600 11px var(--mf);letter-spacing:.16em;color:var(--pri);margin-bottom:10px}
+[data-theme=dark] .dno{color:var(--pri2)}
+.dbody h3{font-size:30px;margin-bottom:10px}.dbody p{color:var(--mut);font-size:15px;margin-bottom:18px}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tags span{font:600 11.5px var(--mf);padding:6px 11px;border-radius:8px;background:var(--soft);border:1px solid var(--line);color:var(--pri)}
+[data-theme=dark] .tags span{color:var(--pri2);border-color:#254089}
+
+.steps{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));counter-reset:s}
+.st{padding:28px 24px;border-radius:22px;border:1px solid var(--line);background:var(--card);position:relative;counter-increment:s;transition:.3s}
+.st:hover{border-color:var(--pri);transform:translateY(-4px)}
+.st::before{content:'0' counter(s);font:700 44px var(--hf);display:block;margin-bottom:12px;background:linear-gradient(120deg,var(--pri),var(--pri2));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.st h4{font-size:18px;margin-bottom:8px}.st p{font-size:14px;color:var(--mut)}
+
+/* jadwal info card */
+.sched{max-width:860px;margin:0 auto}
+.sched-card{border:1px solid var(--line);border-radius:22px;background:var(--card);box-shadow:var(--sh);overflow:hidden}
+.sched-h{padding:18px 26px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,var(--card2),var(--card));display:flex;align-items:center;gap:10px;font:600 12px var(--mf);letter-spacing:.14em;text-transform:uppercase;color:var(--pri)}
+[data-theme=dark] .sched-h{color:var(--pri2)}
+.sched-h svg{width:16px;height:16px}
+.sched-b{padding:8px 26px 16px}
+.irow{display:grid;grid-template-columns:auto 1fr auto;gap:18px;align-items:center;padding:16px 0;border-bottom:1px dashed var(--line);font-size:14.5px}
+.irow:last-child{border-bottom:0}
+.irow .ico{width:40px;height:40px;border-radius:11px;display:grid;place-items:center;background:var(--soft);color:var(--pri);flex-shrink:0}
+[data-theme=dark] .irow .ico{color:var(--pri2)}
+.irow .ico svg{width:19px;height:19px}
+.irow .k{font-size:11.5px;font-weight:600;color:var(--mut);letter-spacing:.06em;text-transform:uppercase;margin-bottom:3px}
+.irow .v{font-weight:600;color:var(--tx);font-size:14.5px}
+.irow .tag{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:99px;font:600 11.5px var(--bf);background:var(--warnsoft);color:var(--warn);border:1px solid color-mix(in srgb,var(--warn) 30%,transparent);white-space:nowrap}
+.irow .tag::before{content:'';width:6px;height:6px;border-radius:50%;background:currentColor;animation:pl 2s infinite}
+
+/* countdown section */
+.cd-sec{padding:56px 0}
+.cd-wrap{max-width:800px;margin:0 auto;text-align:center}
+.cd-wrap h3{font-size:clamp(20px,3vw,26px);margin-bottom:22px}
+.cd-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+@media(max-width:520px){.cd-grid{gap:8px}}
+.cdb{padding:22px 10px;border-radius:18px;border:1px solid var(--line);background:var(--card);box-shadow:var(--sh);position:relative;overflow:hidden;transition:.25s}
+.cdb:hover{transform:translateY(-3px);border-color:var(--pri);box-shadow:var(--sh),0 20px 40px -20px var(--glow)}
+.cdb::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--pri),var(--pri2))}
+.cdb .v{font:700 clamp(32px,6vw,52px) var(--hf);letter-spacing:-.03em;line-height:1;font-variant-numeric:tabular-nums;background:linear-gradient(180deg,var(--tx),color-mix(in srgb,var(--tx) 70%,var(--pri)));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.cdb .l{font:600 10.5px var(--mf);letter-spacing:.18em;text-transform:uppercase;color:var(--mut);margin-top:10px}
+@media(max-width:380px){.cdb{padding:16px 6px}.cdb .v{font-size:28px}.cdb .l{font-size:9px}}
+
+.fq{max-width:800px;margin:0 auto;display:grid;gap:14px}
+details{border:1px solid var(--line);border-radius:18px;background:var(--card);transition:.2s}
+details[open]{border-color:var(--pri);box-shadow:var(--sh)}
+summary{list-style:none;cursor:pointer;padding:20px 22px;font:600 16px var(--hf);display:flex;justify-content:space-between;align-items:center;gap:14px}
+summary::-webkit-details-marker{display:none}
+summary svg{transition:transform .3s;color:var(--pri)}
+details[open] summary svg{transform:rotate(180deg)}
+details p{padding:0 22px 22px;color:var(--mut);font-size:15px}
+
+.ft{background:var(--card);border-top:1px solid var(--line);padding:72px 0 30px;position:relative}
+.ft::before{content:'';position:absolute;top:-1px;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--pri),var(--pri2),transparent)}
+.fg{display:grid;gap:40px;margin-bottom:48px}
+@media(min-width:800px){.fg{grid-template-columns:2fr 1fr 1fr 1.3fr}}
+.fg p{color:var(--mut);font-size:14.5px;margin-top:16px;max-width:340px}
+.fg h4{font:700 12px var(--mf);letter-spacing:.14em;text-transform:uppercase;margin-bottom:18px}
+.fg li{list-style:none;margin-bottom:11px}.fg li a{color:var(--mut);font-size:14.5px;transition:.2s}.fg li a:hover{color:var(--pri)}
+.fb{padding-top:24px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;color:var(--mut);font-size:13px}
+
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));translate:-50% 30px;opacity:0;pointer-events:none;z-index:200;padding:13px 20px;border-radius:99px;background:var(--tx);color:var(--bg);font-size:14px;font-weight:600;display:flex;gap:10px;align-items:center;transition:.3s;max-width:calc(100vw - 32px)}
+.toast.show{opacity:1;translate:-50% 0}
+.rv{opacity:0;transform:translateY(30px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.rv{opacity:1;transform:none}}
+@media(max-width:560px){.sec{padding:68px 0}.sched-b,.sched-h{padding-left:18px;padding-right:18px}}
+</style>
+</head>
+<body>
+<!-- ICON SPRITE -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-code" viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></symbol>
+<symbol id="i-pal" viewBox="0 0 24 24"><path d="M12 22a10 10 0 1 1 10-10c0 3-2 4-4 4h-2a2 2 0 0 0-1.5 3.3c.5.6.3 2.7-2.5 2.7z"/><circle cx="7.5" cy="11" r="1"/><circle cx="12" cy="7" r="1"/><circle cx="16.5" cy="10" r="1"/></symbol>
+<symbol id="i-arr" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></symbol>
+<symbol id="i-chk" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></symbol>
+<symbol id="i-usr" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></symbol>
+<symbol id="i-usrs" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></symbol>
+<symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><polyline points="22 7 12 13 2 7"/></symbol>
+<symbol id="i-sch" viewBox="0 0 24 24"><path d="M22 10L12 4 2 10l10 6 10-6z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></symbol>
+<symbol id="i-id" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><circle cx="8" cy="11" r="2"/><path d="M5 16c.5-2 5.5-2 6 0M14 10h5M14 14h4"/></symbol>
+<symbol id="i-tk" viewBox="0 0 24 24"><path d="M3 9a2 2 0 0 0 0 6v3a1 1 0 0 0 1 1h16a1 1 0 0 0 1-1v-3a2 2 0 0 1 0-6V6a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1z"/><line x1="14" y1="5" x2="14" y2="19" stroke-dasharray="2 3"/></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+<symbol id="i-mn" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></symbol>
+<symbol id="i-zap" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></symbol>
+<symbol id="i-tro" viewBox="0 0 24 24"><path d="M6 9H4a2 2 0 0 1-2-2V5h4M18 9h2a2 2 0 0 0 2-2V5h-4M6 3h12v7a6 6 0 0 1-12 0zM12 16v3M8 22h8M10 19h4v3h-4z"/></symbol>
+<symbol id="i-bk" viewBox="0 0 24 24"><path d="M2 3h7a3 3 0 0 1 3 3v15a2 2 0 0 0-2-2H2zM22 3h-7a3 3 0 0 0-3 3v15a2 2 0 0 1 2-2h8z"/></symbol>
+<symbol id="i-dn" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></symbol>
+<symbol id="i-al" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></symbol>
+<symbol id="i-git" viewBox="0 0 24 24"><circle cx="18" cy="18" r="3"/><circle cx="6" cy="6" r="3"/><path d="M6 21V9a9 9 0 0 0 9 9"/></symbol>
+<symbol id="i-ly" viewBox="0 0 24 24"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></symbol>
+<symbol id="i-ig" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></symbol>
+<symbol id="i-wa" viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l2-5.4A8.5 8.5 0 1 1 21 11.5z"/></symbol>
+<symbol id="i-cl" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></symbol>
+<symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></symbol>
+<symbol id="i-bell" viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+<symbol id="i-tool" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></symbol>
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></symbol>
+</defs></svg>
+
+<div class="toast" id="toast"><svg class="i"><use href="#i-chk"/></svg><span id="tm"></span></div>
+
+<nav class="nav"><div class="wrap">
+  <a class="brand" href="index.html"><span class="mark"><svg class="i" style="width:22px;height:22px"><use href="#i-ly"/></svg></span><span>FORMULA<small>SMAN 1 Mojosari</small></span></a>
+  <div class="links">
+    <a href="#tentang">Tentang</a>
+    <a href="#divisi">Divisi</a>
+    <a href="#alur">Alur</a>
+    <a href="#jadwal">Jadwal</a>
+    <a href="#faq">FAQ</a>
+  </div>
+  <div class="acts">
+    <button class="ibtn" id="theme" aria-label="Ganti tema"><svg class="i moon"><use href="#i-mn"/></svg><svg class="i sun"><use href="#i-sun"/></svg></button>
+    <a class="btn p sm" href="#jadwal" id="navcta"><span class="hide-s">Lihat Jadwal</span><svg class="i" style="width:17px;height:17px"><use href="#i-cal"/></svg></a>
+  </div>
+</div></nav>
+
+<main id="top">
+<header class="hero">
+  <div class="orb a"></div><div class="orb b"></div><canvas id="net" aria-hidden="true"></canvas>
+  <div class="wrap hg">
+    <div>
+      <div class="badge rv"><i></i><span id="statusBadge">Pendaftaran belum dibuka · Tahun Ajaran 2027/2028</span></div>
+      <h1 class="rv" id="heroTitle">Pendaftaran <span class="grad">segera dibuka.</span></h1>
+      <p class="lead rv" id="heroLead">Halaman pendaftaran anggota baru FORMULA belum dibuka. Kami sedang menyiapkan semuanya. Pantau hitung mundur dan jadwal resmi di bawah.</p>
+      <div class="hcta rv">
+        <button class="btn p" id="notifyBtn"><svg class="i"><use href="#i-bell"/></svg>Ingatkan Saya</button>
+        <a class="btn g" href="#jadwal">Lihat Jadwal</a>
+      </div>
+      <div class="cd-inline rv" id="cdInline" aria-live="polite">
+        <div class="cd-cell"><div class="v" id="cdD">--</div><div class="l">Hari</div></div>
+        <div class="cd-cell"><div class="v" id="cdH">--</div><div class="l">Jam</div></div>
+        <div class="cd-cell"><div class="v" id="cdM">--</div><div class="l">Menit</div></div>
+        <div class="cd-cell"><div class="v" id="cdS">--</div><div class="l">Detik</div></div>
+      </div>
+    </div>
+    <div class="vis rv">
+      <div class="chip c1"><span class="ci"><svg class="i"><use href="#i-lock"/></svg></span>Belum dibuka</div>
+      <div class="chip c2"><span class="ci"><svg class="i"><use href="#i-tool"/></svg></span>Persiapan panitia</div>
+      <div class="chip c3"><span class="ci"><svg class="i"><use href="#i-cal"/></svg></span>Juni 2027</div>
+      <div class="win">
+        <div class="wbar"><i></i><i></i><i></i><span>formula/status.json</span></div>
+        <div class="code">
+          <div>{</div>
+          <div>&nbsp;&nbsp;<span class="k">"status"</span>: <span class="s">"maintenance"</span>,</div>
+          <div>&nbsp;&nbsp;<span class="k">"open"</span>: <span class="s">"2027-06-01"</span>,</div>
+          <div>&nbsp;&nbsp;<span class="k">"close"</span>: <span class="s">"2027-06-30"</span>,</div>
+          <div>&nbsp;&nbsp;<span class="k">"divisi"</span>: [<span class="s">"Informatika"</span>, <span class="s">"Multimedia"</span>],</div>
+          <div>&nbsp;&nbsp;<span class="k">"persiapan"</span>: <span class="n">100</span></div>
+          <div>}</div>
+          <div>&nbsp;</div>
+          <div><span style="color:var(--warn)">// menunggu jadwal pembukaan</span><span class="cur"></span></div>
+        </div>
+        <div class="dash">
+          <div class="mini"><svg viewBox="0 0 200 64" preserveAspectRatio="none"><path d="M0 52 L30 40 L60 46 L95 22 L130 30 L165 10 L200 18" fill="none" stroke="var(--pri)" stroke-width="2.5"/><path d="M0 52 L30 40 L60 46 L95 22 L130 30 L165 10 L200 18 V64 H0Z" fill="var(--pri)" opacity=".15"/></svg></div>
+          <div class="mini"><svg viewBox="0 0 200 64"><g fill="var(--pri2)"><rect x="14" y="30" width="18" height="34" rx="4" opacity=".5"/><rect x="44" y="18" width="18" height="46" rx="4" opacity=".7"/><rect x="74" y="26" width="18" height="38" rx="4" opacity=".6"/><rect x="104" y="8" width="18" height="56" rx="4"/><rect x="134" y="22" width="18" height="42" rx="4" opacity=".7"/><rect x="164" y="14" width="18" height="50" rx="4" opacity=".85"/></g></svg></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="mq" aria-hidden="true"><div class="mt" id="mt"></div></div>
+
+<!-- Jadwal -->
+<section class="sec" id="jadwal"><div class="wrap">
+  <div class="sh rv"><span class="eyebrow"><svg class="i" style="width:14px;height:14px"><use href="#i-cal"/></svg>Jadwal Resmi</span><h2>Kapan <span class="grad">pendaftaran dibuka?</span></h2><p>Berikut tanggal resmi pembukaan dan penutupan. Simpan halaman ini agar tidak ketinggalan.</p></div>
+  <div class="sched rv">
+    <div class="sched-card">
+      <div class="sched-h"><svg><use href="#i-cal"/></svg>Jadwal Pendaftaran 2027/2028</div>
+      <div class="sched-b">
+        <div class="irow">
+          <div class="ico"><svg><use href="#i-cal"/></svg></div>
+          <div><div class="k">Dibuka</div><div class="v" id="openDate">-</div></div>
+          <div class="tag">Belum dimulai</div>
+        </div>
+        <div class="irow">
+          <div class="ico"><svg><use href="#i-cl"/></svg></div>
+          <div><div class="k">Ditutup</div><div class="v" id="closeDate">-</div></div>
+          <div class="tag" style="background:var(--redsoft);color:var(--red);border-color:color-mix(in srgb,var(--red) 30%,transparent)">Batas akhir</div>
+        </div>
+        <div class="irow">
+          <div class="ico"><svg><use href="#i-sch"/></svg></div>
+          <div><div class="k">Lokasi</div><div class="v">SMAN 1 Mojosari — Lab Komputer &amp; Studio Multimedia</div></div>
+          <div></div>
+        </div>
+        <div class="irow">
+          <div class="ico"><svg><use href="#i-tk"/></svg></div>
+          <div><div class="k">Status</div><div class="v" id="statusText">Pendaftaran belum dibuka</div></div>
+          <div class="tag" id="statusTag">Menunggu</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<!-- Countdown section -->
+<section class="sec alt cd-sec"><div class="wrap">
+  <div class="cd-wrap">
+    <span class="eyebrow rv" style="margin-bottom:14px"><svg class="i" style="width:14px;height:14px"><use href="#i-cl"/></svg>Hitung Mundur</span>
+    <h3 class="rv">Pendaftaran dibuka dalam</h3>
+    <div class="cd-grid rv" aria-live="polite">
+      <div class="cdb"><div class="v" id="cdD2">--</div><div class="l">Hari</div></div>
+      <div class="cdb"><div class="v" id="cdH2">--</div><div class="l">Jam</div></div>
+      <div class="cdb"><div class="v" id="cdM2">--</div><div class="l">Menit</div></div>
+      <div class="cdb"><div class="v" id="cdS2">--</div><div class="l">Detik</div></div>
+    </div>
+    <div style="margin-top:24px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap" class="rv">
+      <button class="btn p" id="notifyBtn2"><svg class="i"><use href="#i-bell"/></svg>Ingatkan Saya</button>
+      <a class="btn g" href="https://wa.me/6287763715780?text=Halo%20FORMULA%2C%20saya%20ingin%20bertanya%20soal%20pendaftaran%20anggota%20baru%202027%2F2028." target="_blank" rel="noopener"><svg class="i"><use href="#i-wa"/></svg>Tanya Panitia</a>
+    </div>
+  </div>
+</div></section>
+
+<section class="sec" id="tentang"><div class="wrap">
+  <div class="sh rv"><span class="eyebrow"><svg class="i" style="width:14px;height:14px"><use href="#i-zap"/></svg>Kenapa FORMULA</span><h2>Bukan ekskul biasa. <span class="grad">Ini ekosistemnya.</span></h2><p>Belajar paling cepat terjadi saat kamu membuat sesuatu yang nyata bersama orang yang saling mendorong.</p></div>
+  <div class="g4">
+    <div class="fc rv"><div class="fi"><svg class="i"><use href="#i-code"/></svg></div><h3>Belajar via Project</h3><p>Website, aplikasi, dan konten nyata untuk sekolah, bukan sekadar teori di kelas.</p></div>
+    <div class="fc rv"><div class="fi"><svg class="i"><use href="#i-usrs"/></svg></div><h3>Mentor Aktif</h3><p>Dibimbing senior dan alumni yang berpengalaman di lomba dan dunia kerja.</p></div>
+    <div class="fc rv"><div class="fi"><svg class="i"><use href="#i-tro"/></svg></div><h3>Persiapan Lomba</h3><p>Pelatihan coding, hackathon, desain, dan video hingga tingkat nasional.</p></div>
+    <div class="fc rv"><div class="fi"><svg class="i"><use href="#i-bk"/></svg></div><h3>Portofolio Sejak SMA</h3><p>Karya terdokumentasi rapi untuk daftar kuliah, beasiswa, atau kerja sampingan.</p></div>
+  </div>
+</div></section>
+
+<section class="sec alt" id="divisi"><div class="wrap">
+  <div class="sh rv"><span class="eyebrow"><svg class="i" style="width:14px;height:14px"><use href="#i-ly"/></svg>Dua Divisi</span><h2>Pilih jalur yang <span class="grad">paling kamu banget</span></h2><p>Kurikulum dan project berbeda. Kamu bisa menambahkan divisi cadangan saat mendaftar.</p></div>
+  <div class="dg">
+    <article class="dv rv"><div class="dart"><svg class="art" viewBox="0 0 400 190" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="g1" x1="0" x2="1"><stop offset="0" stop-color="var(--pri)"/><stop offset="1" stop-color="var(--pri2)"/></linearGradient></defs><g opacity=".18" stroke="var(--pri)"><path d="M0 40H400M0 80H400M0 120H400M0 160H400M60 0V190M140 0V190M220 0V190M300 0V190"/></g><rect x="70" y="36" width="260" height="130" rx="14" fill="var(--card)" stroke="var(--line)"/><rect x="70" y="36" width="260" height="26" rx="14" fill="var(--soft)"/><circle cx="88" cy="49" r="4" fill="#ff5f57"/><circle cx="102" cy="49" r="4" fill="#febc2e"/><circle cx="116" cy="49" r="4" fill="#28c840"/><g stroke-linecap="round" stroke-width="6"><path d="M90 84h70" stroke="url(#g1)"/><path d="M106 102h110" stroke="var(--mut)" opacity=".5"/><path d="M106 120h60" stroke="url(#g1)" opacity=".7"/><path d="M90 138h90" stroke="var(--mut)" opacity=".4"/></g><path d="M262 90l-18 18 18 18M296 90l18 18-18 18" fill="none" stroke="url(#g1)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="dbody"><div class="dno">DIVISI 01</div><h3>Informatika</h3><p>Membuat website, aplikasi, hingga dasar AI dan keamanan siber dengan fokus logika dan problem solving.</p><div class="tags"><span>HTML/CSS</span><span>JavaScript</span><span>Python</span><span>React</span><span>Git</span></div></div></article>
+    <article class="dv rv"><div class="dart"><svg class="art" viewBox="0 0 400 190" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="g2" x1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--pri)"/><stop offset="1" stop-color="var(--pri2)"/></linearGradient></defs><circle cx="150" cy="95" r="58" fill="url(#g2)" opacity=".9"/><circle cx="215" cy="95" r="58" fill="var(--pri2)" opacity=".55" style="mix-blend-mode:screen"/><rect x="250" y="40" width="90" height="110" rx="12" fill="var(--card)" stroke="var(--line)"/><path d="M262 130l22-30 16 18 12-12 16 24z" fill="var(--soft)" stroke="var(--pri)" stroke-width="2" stroke-linejoin="round"/><circle cx="276" cy="64" r="8" fill="url(#g2)"/><path d="M60 40l40 30M60 150l30-20" stroke="var(--pri)" stroke-width="2" stroke-dasharray="4 5" opacity=".6"/><rect x="52" y="30" width="10" height="10" fill="var(--card)" stroke="var(--pri)"/><rect x="52" y="145" width="10" height="10" fill="var(--card)" stroke="var(--pri)"/></svg></div>
+      <div class="dbody"><div class="dno">DIVISI 02</div><h3>Multimedia</h3><p>Mengolah visual: desain grafis, fotografi, dan video untuk konten serta dokumentasi sekolah.</p><div class="tags"><span>Figma</span><span>Photoshop</span><span>Illustrator</span><span>Premiere</span><span>After Effects</span></div></div></article>
+  </div>
+</div></section>
+
+<section class="sec" id="alur"><div class="wrap">
+  <div class="sh rv"><span class="eyebrow"><svg class="i" style="width:14px;height:14px"><use href="#i-cl"/></svg>Alur Pendaftaran</span><h2>Empat langkah, <span class="grad">lima menit</span></h2></div>
+  <div class="steps">
+    <div class="st rv"><h4>Isi Formulir</h4><p>Lengkapi data diri, pilih divisi, dan ceritakan alasanmu.</p></div>
+    <div class="st rv"><h4>Terima Tiket</h4><p>Tiket digital dan email konfirmasi dikirim otomatis. Tiket juga tersimpan di perangkatmu.</p></div>
+    <div class="st rv"><h4>Wawancara Singkat</h4><p>Pengurus menghubungimu lewat WhatsApp untuk sesi perkenalan santai.</p></div>
+    <div class="st rv"><h4>Resmi Bergabung</h4><p>Kamu menjadi anggota FORMULA dan siap ikut kegiatan perdana.</p></div>
+  </div>
+</div></section>
+
+<section class="sec alt" id="faq"><div class="wrap">
+  <div class="sh rv"><span class="eyebrow"><svg class="i" style="width:14px;height:14px"><use href="#i-al"/></svg>FAQ</span><h2>Masih ragu? <span class="grad">Ini jawabannya.</span></h2></div>
+  <div class="fq">
+    <details><summary>Kapan pendaftaran dibuka?<svg class="i"><use href="#i-dn"/></svg></summary><p id="faqOpen">Pendaftaran dibuka sesuai jadwal resmi pada bagian jadwal di atas. Simpan halaman ini untuk memantau.</p></details>
+    <details><summary>Apakah harus punya laptop sendiri?<svg class="i"><use href="#i-dn"/></svg></summary><p>Tidak wajib. Lab sekolah tersedia untuk praktik, tetapi laptop pribadi membantu belajar mandiri.</p></details>
+    <details><summary>Belum pernah coding, boleh ikut?<svg class="i"><use href="#i-dn"/></svg></summary><p>Sangat boleh. Kurikulum dimulai dari dasar dan dibimbing mentor serta senior.</p></details>
+    <details><summary>Bolehkah memilih dua divisi?<svg class="i"><use href="#i-dn"/></svg></summary><p>Satu divisi utama dan satu cadangan. Cadangan dipakai bila kuota divisi utama penuh.</p></details>
+    <details><summary>Berapa biayanya?<svg class="i"><use href="#i-dn"/></svg></summary><p>Pendaftaran dan kegiatan inti gratis, tanpa iuran wajib.</p></details>
+  </div>
+</div></section>
+</main>
+
+<footer class="ft"><div class="wrap">
+  <div class="fg">
+    <div><a class="brand" href="index.html"><span class="mark"><svg class="i" style="width:22px;height:22px"><use href="#i-ly"/></svg></span><span>FORMULA<small>SMAN 1 Mojosari</small></span></a><p>Ekstrakurikuler Informatika &amp; Multimedia SMAN 1 Mojosari. Tempat belajar, berkarya, dan tumbuh bersama.</p></div>
+    <div><h4>Navigasi</h4><ul><li><a href="#tentang">Tentang</a></li><li><a href="#divisi">Divisi</a></li><li><a href="#alur">Alur</a></li><li><a href="#jadwal">Jadwal</a></li><li><a href="#faq">FAQ</a></li></ul></div>
+    <div><h4>Divisi</h4><ul><li><a href="#divisi">Informatika</a></li><li><a href="#divisi">Multimedia</a></li></ul></div>
+    <div><h4>Kontak</h4><ul><li><a href="mailto:formula@sman1mojosari.sch.id">formula@sman1mojosari.sch.id</a></li><li><a href="https://wa.me/6287763715780">WhatsApp +62 877-6371-5780</a></li></ul></div>
+  </div>
+  <div class="fb"><span>© 2027/2028 FORMULA — SMAN 1 Mojosari</span><span>Dibangun oleh FORMULA Dev Team</span></div>
+</div></footer>
+
+<script>
+(function(){
+'use strict';
+const $=(s,c=document)=>c.querySelector(s),$$=(s,c=document)=>[...c.querySelectorAll(s)];
+
+/* ============================================================
+   KONFIGURASI STATUS — ubah di sini saja
+   MODE: 'closed' (belum buka) | 'maintenance' | 'open'
+   ============================================================ */
+const CFG = {
+  MODE: 'closed',
+  OPEN_AT: '2027-06-01T08:00:00+07:00',
+  CLOSE_AT: '2027-06-30T23:59:59+07:00',
+  DASHBOARD: 'index.html',
+  WA_URL: 'https://wa.me/6287763715780?text=Halo%20FORMULA%2C%20saya%20ingin%20bertanya%20soal%20pendaftaran%202027%2F2028.'
+};
+window.__FORMULA_STATUS__ = CFG;
+
+const OPEN = new Date(CFG.OPEN_AT).getTime();
+const CLOSE = new Date(CFG.CLOSE_AT).getTime();
+
+/* theme */
+$('#theme').onclick=()=>{const n=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=n;try{localStorage.setItem('formula_theme',n)}catch(e){}};
+
+/* toast */
+function toast(m){const t=$('#toast');$('#tm').textContent=m;t.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('show'),2400)}
+
+/* marquee */
+const T=[['code','JavaScript'],['cpu','Python'],['ly','React'],['pal','Figma'],['cam','Photoshop'],['vid','Premiere'],['zap','After Effects'],['git','Git'],['shd','Cyber Security'],['pal','Illustrator']];
+const mrow=T.map(([i,t])=>`<span><svg class="i"><use href="#i-${i}"/></svg>${t}</span>`).join('');
+$('#mt').innerHTML=mrow+mrow;
+
+/* reveal */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target;io.unobserve(el);el.classList.add('in')}),{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+$$('.rv').forEach(e=>io.observe(e));
+$$('.fc').forEach(c=>c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px')}));
+
+/* date format */
+function fmtDate(iso){try{return new Date(iso).toLocaleString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric',hour:'2-digit',minute:'2-digit',timeZone:'Asia/Jakarta'})+' WIB'}catch(e){return iso}}
+$('#openDate').textContent=fmtDate(CFG.OPEN_AT);
+$('#closeDate').textContent=fmtDate(CFG.CLOSE_AT);
+
+/* countdown */
+const D=$('#cdD'),H=$('#cdH'),M=$('#cdM'),S=$('#cdS');
+const D2=$('#cdD2'),H2=$('#cdH2'),M2=$('#cdM2'),S2=$('#cdS2');
+const pad=n=>String(n).padStart(2,'0');
+let final=false;
+
+function setModeOpen(isOpen){
+  if(final)return;final=true;
+  $('#statusBadge').textContent = isOpen ? 'Pendaftaran dibuka · Tahun Ajaran 2027/2028' : 'Pendaftaran ditutup · Tahun Ajaran 2027/2028';
+  const b=$('.badge i');if(b){b.style.background = isOpen ? 'var(--ok)' : 'var(--red)'}
+  $('#heroTitle').innerHTML = isOpen ? 'Pendaftaran <span class="grad">telah dibuka.</span>' : 'Pendaftaran <span class="grad">telah ditutup.</span>';
+  $('#heroLead').textContent = isOpen ? 'Halaman pendaftaran sedang dialihkan. Jika tidak dialihkan otomatis, klik tombol di bawah.' : 'Periode pendaftaran tahun ajaran 2027/2028 telah berakhir. Terima kasih atas antusiasme kalian. Pantau Instagram resmi untuk kegiatan berikutnya.';
+  $('#notifyBtn').outerHTML = isOpen
+    ? `<a class="btn p" href="${CFG.DASHBOARD}">Masuk Halaman Pendaftaran <svg class="i" style="width:17px;height:17px"><use href="#i-arr"/></svg></a>`
+    : `<a class="btn p" href="https://instagram.com/formula.sman1mojosari" target="_blank" rel="noopener"><svg class="i"><use href="#i-ig"/></svg>Instagram Resmi</a>`;
+  const nb2=$('#notifyBtn2');if(nb2){nb2.outerHTML = isOpen ? `<a class="btn p" href="${CFG.DASHBOARD}">Masuk Halaman Pendaftaran</a>` : `<a class="btn g" href="https://instagram.com/formula.sman1mojosari" target="_blank" rel="noopener">Instagram Resmi</a>`}
+  const st=$('#statusText');if(st)st.textContent = isOpen ? 'Pendaftaran dibuka' : 'Pendaftaran ditutup';
+  const stt=$('#statusTag');
+  if(stt){
+    stt.textContent = isOpen ? 'Dibuka' : 'Ditutup';
+    stt.style.background = isOpen ? 'var(--oksoft)' : 'var(--redsoft)';
+    stt.style.color = isOpen ? 'var(--ok)' : 'var(--red)';
+    stt.style.borderColor = isOpen ? 'color-mix(in srgb,var(--ok) 30%,transparent)' : 'color-mix(in srgb,var(--red) 30%,transparent)';
+  }
+  $('#faqOpen').textContent = isOpen ? 'Pendaftaran sedang dibuka. Silakan lanjutkan ke halaman pendaftaran.' : 'Periode pendaftaran 2027/2028 telah ditutup.';
+  // auto redirect jika dibuka
+  if(isOpen) setTimeout(()=>{location.href=CFG.DASHBOARD},3500);
+}
+
+function tick(){
+  const now=Date.now();
+  const diffOpen=OPEN-now;
+  const diffClose=CLOSE-now;
+
+  if(diffOpen<=0){
+    // sudah lewat tanggal buka
+    if(diffClose<=0){setModeOpen(false);return}
+    setModeOpen(true);
+    // sedang dalam window pendaftaran, countdown ditampilkan ke penutupan
+    const d=Math.floor(diffClose/86400000),h=Math.floor(diffClose%86400000/3600000),m=Math.floor(diffClose%3600000/60000),s=Math.floor(diffClose%60000/1000);
+    [D,H,M,S,D2,H2,M2,S2].forEach((el,i)=>{
+      const v=[d,h,m,s][i%4];el.textContent=pad(v);
+    });
+    return;
+  }
+  // belum buka
+  const d=Math.floor(diffOpen/86400000),h=Math.floor(diffOpen%86400000/3600000),m=Math.floor(diffOpen%3600000/60000),s=Math.floor(diffOpen%60000/1000);
+  [D,H,M,S,D2,H2,M2,S2].forEach((el,i)=>{
+    const v=[d,h,m,s][i%4];el.textContent=pad(v);
+  });
+}
+tick();setInterval(tick,1000);
+
+/* notify */
+function scheduleNotify(){
+  if(!('Notification' in window)||Notification.permission!=='granted')return;
+  const diff=OPEN-Date.now();
+  if(diff<=0)return;
+  if(diff>2147483647){setTimeout(scheduleNotify,2147483647);return}
+  setTimeout(()=>{try{new Notification('FORMULA — Pendaftaran Dibuka',{body:'Pendaftaran anggota baru FORMULA 2027/2028 sudah dibuka.',icon:'data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 64 64\'%3E%3Crect width=\'64\' height=\'64\' rx=\'16\' fill=\'%231d5cff\'/%3E%3Cpath d=\'M20 46V18h24v6H27v5h14v6H27v11z\' fill=\'white\'/%3E%3C/svg%3E'})}catch(e){}},diff);
+}
+async function remind(){
+  try{localStorage.setItem('formula_remind',CFG.OPEN_AT)}catch(e){}
+  if('Notification' in window){
+    try{
+      const p=await Notification.requestPermission();
+      if(p==='granted'){toast('Pengingat aktif. Kami beri tahu saat dibuka.');scheduleNotify();return}
+    }catch(e){}
+  }
+  toast('Pengingat disimpan di perangkat ini.');
+}
+$('#notifyBtn').onclick=remind;
+$('#notifyBtn2').onclick=remind;
+if('Notification' in window&&Notification.permission==='granted'&&localStorage.getItem('formula_remind'))scheduleNotify();
+
+/* network canvas */
+(function(){
+  const cv=$('#net'),x=cv.getContext('2d');let W,H,P=[],m={x:-1e4,y:-1e4};
+  const mob=innerWidth<700,N=mob?34:78;
+  function rs(){const d=Math.min(devicePixelRatio||1,2),r=cv.getBoundingClientRect();W=r.width;H=r.height;cv.width=W*d;cv.height=H*d;x.setTransform(d,0,0,d,0,0);P=Array.from({length:N},()=>({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.4,vy:(Math.random()-.5)*.4,r:Math.random()*1.8+.8}))}
+  function col(){return getComputedStyle(document.documentElement).getPropertyValue('--pri').trim()}
+  let run=true;
+  function fr(){if(!run)return;x.clearRect(0,0,W,H);const c=col(),dk=document.documentElement.dataset.theme==='dark';
+    for(const p of P){p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1;const dx=p.x-m.x,dy=p.y-m.y,d=Math.hypot(dx,dy);if(d<130){p.x+=dx/d*1.3;p.y+=dy/d*1.3}
+      x.beginPath();x.arc(p.x,p.y,p.r,0,6.283);x.fillStyle=c;x.globalAlpha=dk?.9:.55;x.fill()}
+    for(let i=0;i<P.length;i++)for(let j=i+1;j<P.length;j++){const d=Math.hypot(P[i].x-P[j].x,P[i].y-P[j].y);if(d<135){x.globalAlpha=(1-d/135)*(dk?.45:.25);x.strokeStyle=c;x.lineWidth=.8;x.beginPath();x.moveTo(P[i].x,P[i].y);x.lineTo(P[j].x,P[j].y);x.stroke()}}
+    x.globalAlpha=1;requestAnimationFrame(fr)}
+  rs();addEventListener('resize',()=>{clearTimeout(rs.t);rs.t=setTimeout(rs,200)});
+  const hero=$('.hero');if(hero){hero.addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect();m.x=e.clientX-r.left;m.y=e.clientY-r.top});hero.addEventListener('pointerleave',()=>{m.x=m.y=-1e4})}
+  document.addEventListener('visibilitychange',()=>{run=!document.hidden;if(run&&!matchMedia('(prefers-reduced-motion: reduce)').matches)fr()});
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches)fr();
+})();
+
+/* ripple */
+document.addEventListener('click',e=>{const b=e.target.closest('.btn');if(!b)return;const r=b.getBoundingClientRect(),s=document.createElement('span');s.className='rip';s.style.left=e.clientX-r.left-6+'px';s.style.top=e.clientY-r.top-6+'px';b.appendChild(s);setTimeout(()=>s.remove(),650)});
+})();
+</script>
+</body>
+</html>
